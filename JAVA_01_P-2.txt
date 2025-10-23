@@ -1,0 +1,138 @@
+1.
+class Vehicle {
+    protected String brand;
+    protected String model;
+
+    public Vehicle(String brand, String model) {
+        this.brand = brand;
+        this.model = model;
+    }
+
+    public void displayInfo() {
+        System.out.println("Brand: " + brand);
+        System.out.println("Model: " + model);
+    }
+}
+
+class Car extends Vehicle {
+    private int numberOfDoors;
+
+    public Car(String brand, String model, int numberOfDoors) {
+        super(brand, model);
+        this.numberOfDoors = numberOfDoors;
+    }
+
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Number of Doors: " + numberOfDoors);
+        System.out.println("---------------------------");
+    }
+}
+
+class MotorCycle extends Vehicle {
+    private boolean hasCarrier;
+
+    public MotorCycle(String brand, String model, boolean hasCarrier) {
+        super(brand, model);
+        this.hasCarrier = hasCarrier;
+    }
+
+    @Override
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Has Carrier: " + (hasCarrier ? "Yes" : "No"));
+        System.out.println("---------------------------");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Vehicle v1 = new Car("Toyota", "Camry", 4);
+        Vehicle v2 = new MotorCycle("Honda", "CBR 650R", false);
+        Vehicle v3 = new MotorCycle("Royal Enfield", "Classic 350", true);
+
+        System.out.println("Vehicle Information:");
+        System.out.println("====================");
+        v1.displayInfo();
+        v2.displayInfo();
+        v3.displayInfo();
+    }
+}
+
+2.
+abstract class Notification {
+    protected String type;
+
+    public Notification(String type) {
+        this.type = type;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public abstract void send(String to, String msg);
+}
+
+class EmailNotification extends Notification {
+    public EmailNotification() {
+        super("Email");
+    }
+
+    @Override
+    public void send(String to, String msg) {
+        System.out.println("[EMAIL] Sending to " + to);
+        System.out.println("Message: " + msg);
+        System.out.println("---------------------------");
+    }
+}
+
+class SMSNotification extends Notification {
+    public SMSNotification() {
+        super("SMS");
+    }
+
+    @Override
+    public void send(String to, String msg) {
+        System.out.println("[SMS] Sending to " + to);
+        System.out.println("Message: " + msg);
+        System.out.println("---------------------------");
+    }
+}
+
+class PushNotification extends Notification {
+    public PushNotification() {
+        super("Push");
+    }
+
+    @Override
+    public void send(String to, String msg) {
+        System.out.println("[PUSH] Sending to device of user: " + to);
+        System.out.println("Message: " + msg);
+        System.out.println("---------------------------");
+    }
+}
+
+class NotificationService {
+    public void notifyUser(Notification notification, String to, String msg) {
+        System.out.println("Notification Type: " + notification.getType());
+        notification.send(to, msg);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        NotificationService service = new NotificationService();
+
+        Notification email = new EmailNotification();
+        Notification sms = new SMSNotification();
+        Notification push = new PushNotification();
+
+        System.out.println("Sending Notifications:");
+        System.out.println("======================");
+        service.notifyUser(email, "alice@example.com", "Your order has been shipped!");
+        service.notifyUser(sms, "+1234567890", "Your OTP is 456789.");
+        service.notifyUser(push, "Alice", "You have a new message!");
+    }
+}
